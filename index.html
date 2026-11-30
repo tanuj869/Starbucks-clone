@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Starbucks</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+<body>
+    <section>
+        <body ng-app="StarbucksApp">
+
+        <div class="circle"></div>
+        <header>
+            <a href="#"><img src="images/logo.jpg" class="logo"></a>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="cart.html">Cart</a></li> 
+                <li><a href="login.html">Log In</a></li>
+            </ul>
+        </header>
+        <div class="container">
+            <div class="text-box">
+                <b><h2>Its not just a Coffee <br>Its  <span>Starbucks</span></h2>
+                <p>To inspire and nurture the human spirit — one person, one cup, and one neighborhood at a time</p></b>
+                <button type="button">learn more</button>
+            </div>
+            <div class="img-box">
+                <img src="images/m1.jpg" class="starbucks" alt="">
+            </div>
+        </div>
+        <ul class="thumb">
+            <li><img src="images/f1.jpg" onclick="imgSlider('images/m1.jpg');changeCircleColor('#017143')"></li>
+            <li><img src="images/f2.jpg" onclick="imgSlider('images/m2.jpg');changeCircleColor('#FFB6C1')"></li>
+            <li><img src="images/f3.jpg" onclick="imgSlider('images/m3.jpg');changeCircleColor('#d752b1')"></li>
+        </ul>
+        <ul class="social">
+            <li><a href="#"><img src="images/fb.jpg"></a></li>
+            <li><a href="#"><img src="images/ig.jpg"></a></li>
+            <li><a href="#"><img src="images/tw.jpg"></a></li>
+        </ul>
+    </section>
+      <!-- Footer Section -->
+    <footer class="hidden-footer">
+        <p>&copy; 2025 Starbucks. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

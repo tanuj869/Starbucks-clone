@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starbucks Full Menu</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="script.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Nunito+Sans:ital,wght@0,400;0,700;0,800;1,300;1,700&family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+    /* Global Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      background-image: url('images/bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+    
+    /* Header Styles */
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .logo {
+      position: relative;
+      max-width: 80px;
+    }
+
+    header ul {
+      display: flex;
+    }
+
+    header ul li {
+      list-style: none;
+    }
+
+    header ul li a {
+      color: #333;
+      font-weight: 800;
+      margin-left: 40px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    header ul li a:hover {
+      color: #017143;
+    }
+
+    /* Menu Container */
+    .menu-container {
+      padding: 140px 80px 80px;
+      background: rgba(255,255,255,0.95);
+    }
+    
+    /* Filter Section */
+    .filter-section {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
+      transition: all 0.4s ease;
+    }
+
+    .filter-section select {
+      margin: 0 10px;
+      padding: 10px;
+      font-size: 1em;
+      border: 1px solid #017143;
+      border-radius: 5px;
+      color: #333;
+      transition: border-color 0.3s ease;
+    }
+
+    .filter-section select:hover {
+      border-color: #0eb749;
+    }
+
+    .filter-section select:focus {
+      outline: none;
+      border-color: #0eb749;
+      box-shadow: 0 0 5px rgba(14, 183, 73, 0.5);
+    }
+
+    h2 {
+      text-align: center; margin-bottom: 60px;
+      font-size: 3.5em; color: #333;
+    }
+
+    /* Menu Category */
+    .menu-category { margin-bottom: 80px; }
+    .menu-category h3 {
+      font-size: 2.5em; margin-bottom: 30px; color: #017143;
+      border-bottom: 2px solid #017143; display: inline-block; padding-bottom: 5px;
+    }
+    .menu-items {
+      display: flex; flex-wrap: wrap; gap: 30px;
+    }
+    
+    /* Product Box */
+    .menu-item {
+      background: #fff;
+      width: calc((100% - 90px) / 4);
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .menu-item img {
+      width: 100%; border-radius: 8px;
+      transition: transform 0.3s ease;
+    }
+    .menu-item:hover img { transform: scale(1.05); }
+    .menu-item:hover {
+      transform: translateY(-10px) scale(1.03) rotate(0.5deg);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    }
+    .menu-item h4 { margin-top: 15px; font-size: 1.8em; color: #333; }
+    .menu-item p.price {
+      font-size: 1.2em; font-weight: bold; color: #017143; margin: 10px 0;
+    }
+    .menu-item p { font-size: 1em; margin: 10px 0; color: #555; }
+    
+    /* Customize Button */
+    .menu-item button {
+      background: #017143; color: #fff; border: none;
+      padding: 12px 30px; border-radius: 25px; cursor: pointer;
+      font-size: 1rem; font-weight: 600;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+      outline: none;
+    }
+    .menu-item button:hover {
+      background: #0eb749; transform: translateY(-3px);
+    }
+    .menu-item button:active { animation: buttonPop 0.2s ease; }
+    .menu-item:active { transform: scale(0.98); }
+
+    /* Footer Styles */
+    footer {
+      background: #017143; color: #fff; text-align: center;
+      padding: 20px 0; font-size: 1.2rem;
+    }
+
+    /* Animations */
+    @keyframes buttonPop {
+      0% { transform: scale(1); } 50% { transform: scale(0.95); } 100% { transform: scale(1); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .menu-item { width: calc((100% - 30px) / 2); }
+    }
+    @media (max-width: 768px) {
+      header { flex-direction: column; padding: 20px; }
+      header ul { flex-direction: column; margin-top: 10px; }
+      header ul li { margin: 10px 0; }
+      .menu-container { padding: 120px 20px 60px; }
+      .menu-item { width: 100%; }
+    }
+  </style>
+</head>
+<body ng-app="StarbucksApp" ng-controller="MenuController">
+  
+  <h1>Starbucks Menu</h1>
+  <ul>
+      <li ng-repeat="item in menuItems">
+          {{ item.name }} - ${{ item.price }}
+      </li>
+  </ul>
+  <!-- Header -->
+  <section>
+    <header>
+      <br>
+        <a href="index.html"><img src="images/logo.jpg" class="logo"></a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="cart.html">Cart</a></li> 
+            <li><a href="login.html">Log In</a></li>
+        </ul>
+    </header>
+
+  <!-- Menu Container -->
+  <div class="menu-container">
+    
+    <!-- Filter Section -->
+    <div class="filter-section">
+      <select id="price-filter">
+        <option value="">Filter by Price</option>
+        <option value="low-to-high">Low to High</option>
+        <option value="high-to-low">High to Low</option>
+      </select>
+      <select id="best-selling-filter">
+        <option value="">Best-Selling</option>
+        <option value="best-selling">Show Best-Selling</option>
+      </select>
+      <select id="rating-filter">
+        <option value="">Filter by Rating</option>
+        <option value="high-to-low">Highest Rating</option>
+      </select>
+    </div>
+
+    <h2>Our Menu</h2>
+
+    <!-- Hot Beverages -->
+    <div class="menu-category" id="hot-coffees">
+      <h3>Hot Beverages</h3>
+      <div class="menu-items" id="menu-items">
+        <div class="menu-item" data-price="250" data-rating="4.5">
+          <img src="images/esp.jpg" alt="Espresso" />
+          <h4>Espresso</h4>
+          <p class="price">₹250</p>
+          <p>Intense, rich, and bold espresso shot.</p>
+          <p>Rating: 4.5 ⭐</p>
+          <button onclick="customizeItem('Espresso', '250', 'menu/espresso.jpg')">Customize</button>
+        </div>
+        <div class="menu-item" data-price="300" data-rating="4.7">
+          <img src="images/fresh doodh.jpg" alt="Americano" />
+          <h4>Americano</h4>
+          <p class="price">₹300</p>
+          <p>Espresso diluted with hot water for a smooth taste.</p>
+          <p>Rating: 4.7 ⭐</p>
+          <button onclick="customizeItem('Americano', '300', 'menu/americano.jpg')">Customize</button>
+        </div>
+        <div class="menu-item" data-price="350" data-rating="4.6">
+          <img src="menu/capaccuino.jpg" alt="Cappuccino" />
+          <h4>Cappuccino</h4>
+          <p class="price">₹350</p>
+          <p>A perfect blend of espresso, steamed milk, and foam.</p>
+          <p>Rating: 4.6 ⭐</p>
+          <button onclick="customizeItem('Cappuccino', '350', 'menu/capaccuino.jpg')">Customize</button>
+        </div>
+        <div class="menu-item" data-price="375" data-rating="4.8">
+          <img src="images/latte.jpg" alt="Latte" />
+          <h4>Latte</h4>
+          <p class="price">₹375</p>
+          <p>Smooth and creamy blend of espresso and steamed milk.</p>
+          <p>Rating: 4.8 ⭐</p>
+          <button onclick="customizeItem('Latte', '375', 'menu/latte.jpg')">Customize</button>
+        </div>
+        <div class="menu-item" data-price="400" data-rating="4.4">
+          <img src="menu/MOCHA.JPG" alt="Mocha" />
+          <h4>Mocha</h4>
+          <p class="price">₹400</p>
+          <p>A delightful mix of espresso, steamed milk, and chocolate.</p>
+          <p>Rating: 4.4 ⭐</p>
+          <button onclick="customizeItem('Mocha', '400', 'menu/MOCHA.JPG')">Customize</button>
+        </div>
+        <div class="menu-item" data-price="425" data-rating="4.9">
+          <img src="menu/CaramelMacchiato.jpg" alt="Caramel Macchiato" />
+          <h4>Caramel Macchiato</h4>
+          <p class="price">₹425</p>
+          <p>Layered with steamed milk, espresso, and caramel drizzle.</p>
+          <p>Rating: 4.9 ⭐</p>
+          <button onclick="customizeItem('Caramel Macchiato', '425', 'menu/CaramelMacchiato.jpg')">Customize</button>
+        </div>
+        <div class="menu-item" data-price="300" data-rating="4.3">
+          <img src="menu\hotchoco.webp" alt="Classic Hot Chocolate" />
+          <h4>Classic Hot Chocolate</h4>
+          <p class="price">₹300</p>
+          <p>Layered with steamed milk with chocolate flavored syrup.</p>
+          <p>Rating: 4.3 ⭐</p>
+          <button onclick="customizeItem('Classic Hot Chocolate', '300', 'menu/hotchoco.webp')">Customize</button>
+        </div>
+        <div class="menu-item" data-price="320" data-rating="4.3">
+          <img src="menu\englishbt.webp" alt="English Breakfast Tea" />
+          <h4>English Breakfast Tea</h4>
+          <p class="price">₹320</p>
+          <p>A Classic Breakfast Tea with a hint of chocolate.</p>
+          <p>Rating: 4.3 ⭐</p>
+          <button onclick="customizeItem('English Breakfast Tea', '320', 'menu/englishbt.webp')">Customize</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cold Beverages -->
+    <div class="menu-category" id="cold-beverages">
+      <h3>Cold Beverages</h3>
+      <div class="menu-items">
+          <div class="menu-item" data-price="250" data-rating="4.3">
+              <img src="menu/iced coffee.jpg" alt="Iced Coffee" />
+              <h4>Iced Coffee</h4>
+              <p class="price">₹250</p>
+              <p>Refreshing coffee served cold with ice.</p>
+              <p>Rating: 4.3 ⭐</p>
+              <button onclick="customizeItem('Iced Coffee', '250', 'menu/iced coffee.jpg')">Customize</button>
+          </div>
+          <div class="menu-item" data-price="370" data-rating="4.6">
+              <img src="menu/iced tiramisu.jpg" alt="Iced Tiramisu Latte" />
+              <h4>Iced Tiramisu Latte</h4>
+              <p class="price">₹370</p>
+              <p>Smooth espresso mixed with cold milk and ice.</p>
+              <p>Rating: 4.6 ⭐</p>
+              <button onclick="customizeItem('Iced Tiramisu Latte', '370', 'menu/iced tiramisu.jpg')">Customize</button>
+          </div>
+          <div class="menu-item" data-price="350" data-rating="4.5">
+              <img src="menu/iced mocha.jpg" alt="Iced Mocha" />
+              <h4>Iced Mocha</h4>
+              <p class="price">₹350</p>
+              <p>Espresso combined with chocolate, milk, and ice.</p>
+              <p>Rating: 4.5 ⭐</p>
+              <button onclick="customizeItem('Iced Mocha', '350', 'menu/iced mocha.jpg')">Customize</button>
+          </div>
+          <div class="menu-item" data-price="375" data-rating="4.8">
+              <img src="menu/iced caramel.jpg" alt="Iced Caramel Macchiato" />
+              <h4>Iced Caramel Macchiato</h4>
+              <p class="price">₹375</p>
+              <p>Cold milk layered with espresso, ice, and caramel drizzle.</p>
+              <p>Rating: 4.8 ⭐</p>
+              <button onclick="customizeItem('Iced Caramel Macchiato', '375', 'menu/iced caramel.jpg')">Customize</button>
+          </div>
+          <div class="menu-item" data-price="285" data-rating="4.2">
+              <img src="images/nitro.jpg" alt="Nitro Cold Brew" />
+              <h4>Nitro Cold Brew</h4>
+              <p class="price">₹285</p>
+              <p>A refreshing cold brew tea with a hint of flavor.</p>
+              <p>Rating: 4.2 ⭐</p>
+              <button onclick="customizeItem('Nitro Cold Brew', '285', 'menu/nitro cold brew.jpg')">Customize</button>
+          </div>
+          <div class="menu-item" data-price="350" data-rating="4.4">
+              <img src="menu/Iced-chocolate.jpg" alt="Iced Chocolate" />
+              <h4>Iced Chocolate</h4>
+              <p class="price">₹350</p>
+              <p>A rich blend of chocolate and ice, perfect for a sweet treat.</p>
+              <p>Rating: 4.4 ⭐</p>
+              <button onclick="customizeItem('Iced Chocolate', '350', 'menu/Iced-chocolate.jpg')">Customize</button>
+          </div>
+          <div class="menu-item" data-price="490" data-rating="4.8">
+            <img src="menu\matcha.webp" alt="Matcha Frappuccino" />
+            <h4>Matcha Frappuccino</h4>
+            <p class="price">₹490</p>
+            <p>A rich blend of our new unsweetened matcha green tea and ice, perfect for a sweet treat.</p>
+            <p>Rating: 4.8 ⭐</p>
+            <button onclick="customizeItem('Matcha Frappuccino', '490', 'menu/matcha.webp')">Customize</button>
+        </div>
+        <div class="menu-item" data-price="380" data-rating="4.89">
+          <img src="menu\javachip.jpg" alt="JavaChip Frappuccino" />
+          <h4>JavaChip Frappuccino</h4>
+          <p class="price">₹380</p>
+          <p>A rich blend of bitter sweet mocha sauce, JavaChip, and ice, perfect for a sweet treat.</p>
+          <p>Rating: 4.9 ⭐</p>
+          <button onclick="customizeItem('JavaChip Frappuccino', '380', 'menu/javachip.jpg')">Customize</button>
+      </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Starbucks. All rights reserved. chAI pIyO MaJe KaRo</p>
+  </footer>
+
+  <script>
+    function customizeItem(itemName, price, img) {
+      window.location.href = "product.html?item=" + encodeURIComponent(itemName) +
+                               "&price=" + encodeURIComponent(price) +
+                               "&img=" + encodeURIComponent(img);
+    }
+
+    // Filter functionality
+    document.querySelectorAll('.filter-section select').forEach(select => {
+      select.addEventListener('change', filterMenu);
+    });
+
+    function filterMenu() {
+      const priceFilter = document.getElementById('price-filter').value;
+      const bestSellingFilter = document.getElementById('best-selling-filter').value;
+      const ratingFilter = document.getElementById('rating-filter').value;
+      const menuItems = document.querySelectorAll('.menu-item');
+
+      menuItems.forEach(item => {
+        const price = parseInt(item.getAttribute('data-price'));
+        const rating = parseFloat(item.getAttribute('data-rating'));
+
+        // Initially show all items
+        item.style.display = 'block';
+
+        // Apply Best Selling Filter
+        if (bestSellingFilter === 'best-selling') {
+          if (!['Mocha', 'Iced Tiramisu Latte', 'Iced Caramel Macchiato', 'Americano'].includes(item.querySelector('h4').innerText)) {
+            item.style.display = 'none'; // Hide items not in the best-selling list
+          }
+        }
+
+        // Apply Rating Filter
+        if (ratingFilter === 'high-to-low') {
+          // This filter will be handled in sorting logic
+        }
+      });
+
+      // Implement sorting logic based on selected filter options
+      if (priceFilter === 'low-to-high') {
+        sortItemsByPrice(menuItems, true);
+      } else if (priceFilter === 'high-to-low') {
+        sortItemsByPrice(menuItems, false);
+      }
+
+      // Apply Rating Filter after sorting
+      if (ratingFilter === 'high-to-low') {
+        sortItemsByRating(menuItems);
+      }
+    }
+
+    function sortItemsByPrice(items, ascending) {
+      const menuContainer = document.querySelector('.menu-items');
+      const itemsArray = Array.from(items);
+      itemsArray.sort((a, b) => {
+        const priceA = parseInt(a.getAttribute('data-price'));
+        const priceB = parseInt(b.getAttribute('data-price'));
+        return ascending ? priceA - priceB : priceB - priceA;
+      });
+
+      // Clear existing items and append sorted items
+      menuContainer.innerHTML = '';
+      itemsArray.forEach(item => {
+        menuContainer.appendChild(item);
+      });
+    }
+
+    function sortItemsByRating(items) {
+      const menuContainer = document.querySelector('.menu-items');
+      const itemsArray = Array.from(items);
+      itemsArray.sort((a, b) => {
+        const ratingA = parseFloat(a.getAttribute('data-rating'));
+        const ratingB = parseFloat(b.getAttribute('data-rating'));
+        return ratingB - ratingA; // Sort in descending order
+      });
+
+      // Clear existing items and append sorted items
+      menuContainer.innerHTML = '';
+      itemsArray.forEach(item => {
+        menuContainer.appendChild(item);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #e0f7fa, #80deea);
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+    }
+
+    header .logo {
+      max-width: 100px;
+    }
+
+    header ul {
+      display: flex;
+    }
+
+    header ul li {
+      list-style: none;
+    }
+
+    header ul li a {
+      color: #f4efef;
+      font-weight: 600;
+      margin-left: 30px;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    header ul li a:hover {
+      background: #0eb749;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 100px auto 40px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #017143;
+      font-size: 2.5em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    th, td {
+      padding: 15px;
+      border-bottom: 1px solid #ccc;
+      text-align: left;
+    }
+
+    th {
+      background: #017143;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    td img {
+      max-width: 60px;
+      border-radius: 4px;
+    }
+
+    .total {
+      font-weight: bold;
+      font-size: 1.5em;
+      text-align: right;
+      padding: 10px 0;
+      color: #017143;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #017143;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 1rem;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #0eb749;
+      transform: translateY(-3px);
+    }
+
+    .delete-btn {
+      color: #e74c3c;
+      font-size: 20px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: color 0.3s;
+    }
+
+    .delete-btn:hover {
+      color: #c0392b;
+    }
+
+    .quantity-input {
+      width: 50px;
+      padding: 5px;
+      text-align: center;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    .recommendations {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .recommendations h2 {
+      font-size: 1.8em;
+      margin-bottom: 20px;
+      color: #017143;
+    }
+
+    .recommendation-item {
+      display: inline-block;
+      width: 200px;
+      margin: 10px;
+      padding: 10px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .recommendation-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .recommendation-item img {
+      width: 100%;
+      border-radius: 4px;
+    }
+
+    .recommendation-item p {
+      margin: 10px 0;
+      font-weight: bold;
+      color: #333;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html"><img src="images/logo2.jpg" class="logo" alt="Logo"></a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="login.html">Log In</a></li>
+    </ul>
+  </header>
+
+  <div class="container">
+    <h1>Your Cart</h1>
+    <table id="cartTable">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Details</th>
+          <th>Quantity</th>
+          <th>Price (₹)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Cart items will be injected here -->
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" class="total">Total</td>
+          <td colspan="2" class="total" id="totalPrice">₹0.00</td>
+        </tr>
+      </tfoot>
+    </table>
+    <button onclick="checkout()">Checkout</button>
+
+    <!-- Product Recommendations Section -->
+    <div class="recommendations" id="recommendations">
+      <h2>Recommended Products</h2>
+      <div class="recommendation-item">
+        <img src="menu/javachip.jpg" alt="JavaChip Frappuccino">
+        <p>JavaChip Frappuccino</p>
+        <button onclick="addToCart({item: 'JavaChip Frappuccino', img: 'menu/javachip.jpg', price: 380})">Add to Cart</button>
+      </div>
+      <div class="recommendation-item">
+        <img src="menu\iced tiramisu.jpg" alt="Iced Tiramisu Latte">
+        <p>Iced Tiramisu Latte</p>
+        <button onclick="addToCart({item: 'Iced Tiramisu Latte', img: 'menu/iced tiramisu.jpg', price: 370})">Add to Cart</button>
+      </div>
+      <div class="recommendation-item">
+        <img src="menu\iced coffee.jpg" alt="Iced Coffee">
+        <p>Iced Coffee</p>
+        <button onclick="addToCart({item: 'Iced Coffee', img: 'menu/iced coffee.jpg', price: 250})">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function loadCart() {
+      var cartItems = JSON.parse(localStorage.getItem("cartItems") || "[]");
+      var tbody = document.querySelector("#cartTable tbody");
+      tbody.innerHTML = "";
+      var total = 0;
+
+      if (cartItems.length === 0) {
+        document.getElementById("recommendations").style.display = "block"; // Show recommendations if cart is empty
+      } else {
+        document.getElementById("recommendations").style.display = "none"; // Hide recommendations if cart is not empty
+        cartItems.forEach(function(item, index) {
+          total += parseFloat(item.price) * item.quantity;
+
+          var row = document.createElement("tr");
+          row.style.animation = "fadeIn 0.5s ease forwards";
+          row.style.animationDelay = (index * 0.1) + "s";
+
+          var cellItem = document.createElement("td");
+          cellItem.innerHTML = '<img src="' + item.img + '" alt="' + item.item + '"> ' + item.item;
+
+          var cellCustom = document.createElement("td");
+          cellCustom.innerHTML = "Size: " + item.size + "<br>Milk: " + item.milk +
+                                 "<br>Sugar: " + item.sugar + (item.extraShot ? "<br>Extra Shot" : "");
+
+          var cellQuantity = document.createElement("td");
+          var quantityInput = document.createElement("input");
+          quantityInput.type = "number";
+          quantityInput.classList.add("quantity-input");
+          quantityInput.value = item.quantity;
+          quantityInput.min = 1;
+          quantityInput.addEventListener("change", function() {
+            updateQuantity(index, quantityInput.value);
+          });
+          cellQuantity.appendChild(quantityInput);
+
+          var cellPrice = document.createElement("td");
+          cellPrice.textContent = (item.price * item.quantity).toFixed(2);
+
+          var cellAction = document.createElement("td");
+          var deleteBtn = document.createElement("button");
+          deleteBtn.classList.add("delete-btn");
+          deleteBtn.textContent = "🗑️";
+          deleteBtn.addEventListener("click", function() {
+            removeItem(index);
+          });
+          cellAction.appendChild(deleteBtn);
+
+          row.appendChild(cellItem);
+          row.appendChild(cellCustom);
+          row.appendChild(cellQuantity);
+          row.appendChild(cellPrice);
+          row.appendChild(cellAction);
+          tbody.appendChild(row);
+        });
+      }
+
+      document.getElementById("totalPrice").textContent = "₹" + total.toFixed(2);
+    }
+
+    function addToCart(item) {
+      item.size = item.size || "Tall"; // Default size: Tall
+      item.milk = item.milk || "Whole Milk"; // Default milk: Whole Milk
+      item.sugar = item.sugar || "Regular Sugar"; // Default sugar: Regular Sugar
+      item.extraShot = item.extraShot || false; // Default: No extra shot
+      item.quantity = 1; // Default quantity set to 1
+
+      var cartItems = JSON.parse(localStorage.getItem("cartItems") || "[]");
+      cartItems.push(item);
+      localStorage.setItem("cartItems", JSON.stringify(cartItems));
+      loadCart();
+    }
+
+    function removeItem(index) {
+      var cartItems = JSON.parse(localStorage.getItem("cartItems") || "[]");
+      cartItems.splice(index, 1);
+      localStorage.setItem("cartItems", JSON.stringify(cartItems));
+      loadCart();
+    }
+
+    function updateQuantity(index, newQuantity) {
+      var cartItems = JSON.parse(localStorage.getItem("cartItems") || "[]");
+      cartItems[index].quantity = newQuantity;
+      localStorage.setItem("cartItems", JSON.stringify(cartItems));
+      loadCart();
+    }
+
+    function checkout() {
+      alert("Proceeding to checkout!");
+    }
+
+    loadCart();
+  </script>
+</body>
+</html>

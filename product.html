@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customize Product</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #017143;
+      color: #fff;
+      padding: 15px 40px;
+      text-align: center;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      box-shadow: 0px 2px 10px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease;
+      z-index: 1000;
+    }
+    .container {
+      max-width: 600px;
+      margin: 100px auto 40px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      animation: slideIn 0.8s ease;
+    }
+    .product-info {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .product-info img {
+      max-width: 200px;
+      border-radius: 8px;
+      transition: transform 0.4s ease;
+      animation: fadeIn 0.8s ease;
+    }
+    .product-info img:hover {
+      transform: scale(1.05);
+    }
+    h1 { margin-bottom: 10px; }
+    p { font-size: 1.1em; color: #555; }
+    form label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    form select, form input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    form input[type="checkbox"] {
+      margin-right: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #017143;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 1rem;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    button:hover {
+      background: #0eb749;
+      transform: translateY(-3px);
+    }
+    .price-info {
+      font-size: 1.2em;
+      font-weight: 600;
+      color: #017143;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Customize Your Drink</h2>
+  </header>
+  <div class="container">
+    <div class="product-info">
+      <img id="productImg" src="" alt="Product Image" />
+      <h1 id="productName">Product Name</h1>
+      <p>Base Price: ₹<span id="basePrice">0.00</span></p>
+      <p class="price-info">Final Price: ₹<span id="finalPrice">0.00</span></p>
+    </div>
+    <form id="customizationForm">
+      <label for="size">Size:</label>
+      <select id="size" name="size">
+        <option value="Tall" data-price="0">Tall</option>
+        <option value="Venti" data-price="100" selected>Venti</option>
+        <option value="Grande" data-price="150">Grande</option>
+      </select>
+      
+      <label for="milk">Milk Type:</label>
+      <select id="milk" name="milk">
+        <option value="Whole Milk" selected>Whole Milk</option>
+        <option value="Skim Milk">Skim Milk</option>
+        <option value="Soy Milk">Soy Milk</option>
+        <option value="Almond Milk">Almond Milk</option>
+      </select>
+      
+      <label for="sugar">Sugar:</label>
+      <select id="sugar" name="sugar">
+        <option value="No Sugar">No Sugar</option>
+        <option value="Less Sugar">Less Sugar</option>
+        <option value="Regular Sugar" selected>Regular Sugar</option>
+        <option value="Extra Sugar">Extra Sugar</option>
+      </select>
+      
+      <label>
+        <input type="checkbox" id="extraShot" name="extraShot">
+        Add Extra Shot (+₹50)
+      </label>
+      
+      <button type="button" onclick="addToCart()">Add to Cart</button>
+    </form>
+  </div>
+
+  <script>
+    // Parse query parameters from URL
+    function getQueryParams() {
+      var params = {};
+      window.location.search.substring(1).split("&").forEach(function(part) {
+        var pair = part.split("=");
+        params[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || "");
+      });
+      return params;
+    }
+    
+    var params = getQueryParams();
+    document.getElementById("productName").textContent = params.item || "Product";
+    document.getElementById("basePrice").textContent = params.price || "0.00";
+    document.getElementById("productImg").src = params.img || "images/placeholder.jpg";
+    
+    // Function to update price based on size selection
+    function updatePrice() {
+      var sizeSelect = document.getElementById("size");
+      var selectedSize = sizeSelect.options[sizeSelect.selectedIndex];
+      var sizePrice = parseFloat(selectedSize.getAttribute("data-price"));
+      var basePrice = parseFloat(document.getElementById("basePrice").textContent);
+      var extraShot = document.getElementById("extraShot").checked ? 50 : 0;
+      var finalPrice = basePrice + sizePrice + extraShot;
+      
+      document.getElementById("finalPrice").textContent = finalPrice.toFixed(2);
+    }
+
+    // Add event listener to size change
+    document.getElementById("size").addEventListener("change", updatePrice);
+
+    // Update price when extra shot checkbox is toggled
+    document.getElementById("extraShot").addEventListener("change", updatePrice);
+
+    function addToCart() {
+      var item = document.getElementById("productName").textContent;
+      var basePrice = parseFloat(document.getElementById("basePrice").textContent);
+      var size = document.getElementById("size").value;
+      var milk = document.getElementById("milk").value;
+      var sugar = document.getElementById("sugar").value;
+      var extraShot = document.getElementById("extraShot").checked;
+      var extraCost = extraShot ? 50 : 0;
+      
+      // Get the price based on selected size
+      var sizePrice = parseFloat(document.getElementById("size").selectedOptions[0].getAttribute("data-price"));
+      var finalPrice = basePrice + sizePrice + extraCost;
+      
+      var cartItem = {
+        item: item,
+        price: finalPrice.toFixed(2),
+        size: size,
+        milk: milk,
+        sugar: sugar,
+        extraShot: extraShot,
+        img: params.img || ""
+      };
+      
+      // Retrieve current cart items from localStorage
+      var cartItems = JSON.parse(localStorage.getItem("cartItems") || "[]");
+      cartItems.push(cartItem);
+      localStorage.setItem("cartItems", JSON.stringify(cartItems));
+      
+      // Redirect to cart page
+      window.location.href = "cart.html";
+    }
+    
+    // Initialize the price on page load
+    updatePrice();
+  </script>
+</body>
+</html>

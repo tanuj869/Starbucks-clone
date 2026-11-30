@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Starbucks</title>
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f8f8f8;
+        }
+
+        section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            padding: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeInHeader 1s ease-out;
+        }
+
+        header .logo {
+            position: relative;
+            max-width: 80px;
+        }
+
+        header ul {
+            display: flex;
+        }
+
+        header ul li {
+            list-style: none;
+        }
+
+        header ul li a {
+            color: #333;
+            font-weight: 800;
+            margin-left: 40px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        header ul li a:hover {
+            color: #017143;
+        }
+
+        /* Sign Up Container */
+        .signup-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .signup-box {
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+        }
+
+        .signup-box h2 {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .signup-box h2 span {
+            color: #017143;
+        }
+
+        .signup-box p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-size: 1em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s ease;
+        }
+
+        .input-group input:focus {
+            border-color: #017143;
+        }
+
+        button {
+            background-color: #017143;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #0eb749;
+            transform: translateY(-5px);
+        }
+
+        button:active {
+            background-color: #014d30;
+            transform: translateY(0);
+            box-shadow: inset 0px 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-link {
+            margin-top: 20px;
+            font-size: 1em;
+        }
+
+        .login-link a {
+            color: #017143;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Animation */
+        @keyframes fadeInHeader {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .circle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #017143;
+            clip-path: circle(600px at right 800px);
+            transition: all 1s ease-out;
+        }
+    </style>
+</head>
+<body ng-app="StarbucksApp" ng-controller="SignupController">
+    <section class="signup-section">
+        <div class="circle"></div>
+        <header>
+            <a href="index.html"><img src="images/logo.png" class="logo"></a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="#">Cart</a></li>
+                <li><a href="login.html">Log In</a></li>
+            </ul>
+        </header>
+        <div class="signup-container">
+            <div class="signup-box">
+                <h2>Create an Account at <span>Starbucks</span></h2>
+                <p>Sign up and join the Starbucks community!</p>
+                <form action="insert.php" method="POST" id="signupForm">
+
+                    
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Choose a username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Create a password" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required>
+                    </div>
+                    <button type="submit">Sign Up</button>
+                </form>
+                <div class="login-link">
+                    <p>Already have an account? <a href="login.html">Log in here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        // Form validation
+        document.getElementById('signupForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+            
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const confirmPassword = document.getElementById('confirm-password').value.trim();
+
+            let isValid = true;
+            let errorMessage = '';
+
+            // Validate username
+            if (username.length < 3) {
+                isValid = false;
+                errorMessage += 'Username must be at least 3 characters long.\n';
+            }
+
+            // Validate email format
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                isValid = false;
+                errorMessage += 'Please enter a valid email address.\n';
+            }
+
+            // Validate password
+            if (password.length < 6) {
+                isValid = false;
+                errorMessage += 'Password must be at least 6 characters long.\n';
+            }
+
+            // Validate password confirmation
+            if (password !== confirmPassword) {
+                isValid = false;
+                errorMessage += 'Passwords do not match.\n';
+            }
+
+            if (!isValid) {
+                alert(errorMessage); // Show error messages
+            } else {
+                alert('Sign up successful!');
+                // Perform actual form submission here, e.g., using fetch or XMLHttpRequest
+                this.submit();
+            }
+        });
+    </script>
+</body>
+</html>
